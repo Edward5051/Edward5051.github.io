@@ -1,0 +1,83 @@
+.stories {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--gap);
+}
+
+.stories-title {
+  grid-column: 1 / -1;
+  padding: 36px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stories-title h1 {
+  margin-bottom: 20px;
+  font-size: clamp(38px, 6vw, 84px);
+  letter-spacing: -0.02em;
+}
+
+.stories-title p {
+  font-size: 22px;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+}
+
+/* The two newest projects get the big panels */
+.stories-title + .story,
+.stories-title + .story + .story {
+  grid-column: span 3;
+}
+
+.story-art {
+  flex: 1 1 260px;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.story-text {
+  display: grid;
+  gap: 10px;
+  border-top: 4px solid var(--ink);
+  padding: 22px 24px;
+}
+
+.story h2 {
+  font-size: 30px;
+}
+
+@media (max-width: 900px) {
+  .stories {
+    flex: none;
+    grid-template-columns: 1fr;
+  }
+
+  .story,
+  .stories-title + .story,
+  .stories-title + .story + .story {
+    grid-column: auto;
+  }
+
+  .stories-title {
+    padding: 22px 18px;
+  }
+
+  .stories-title p {
+    font-size: 19px;
+  }
+
+  .story-art {
+    flex: none;
+    height: clamp(230px, 45vw, 380px);
+  }
+
+  .story-text {
+    padding: 18px;
+  }
+}

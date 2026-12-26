@@ -1,0 +1,30 @@
+@keyframes turn-in-forward {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 118% 100%, 118% 100%);
+  }
+  to {
+    clip-path: polygon(-18% 0, 100% 0, 118% 100%, 0 100%);
+  }
+}
+
+@keyframes turn-in-back {
+  from {
+    clip-path: polygon(-18% 0, -18% 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(-18% 0, 100% 0, 118% 100%, 0 100%);
+  }
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: turn-in-forward 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+
+[data-turn="back"]::view-transition-new(root) {
+  animation-name: turn-in-back;
+}
