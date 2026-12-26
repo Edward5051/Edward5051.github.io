@@ -55,7 +55,7 @@ export const PC_BUILDS = {
 
 export const PROJECTS = [
   {
-    name: "Rubric",
+    name: "RoleScout",
     art: "rubric",
     year: "2026",
     text: "A job board for paid AI training work, with a tracker for every application. Built with React, TypeScript and Supabase.",
@@ -66,7 +66,7 @@ export const PROJECTS = [
     art: "kessler",
     year: "2026",
     text: "A launch site for a made-up co-op shooter. Your scroll flies the camera through a derelict space station. Built with GSAP and Lenis.",
-    url: "https://github.com/Edward5051/kessler-launch-site",
+    url: "https://game-launch-site.vercel.app",
   },
   {
     name: "Project Defense",
