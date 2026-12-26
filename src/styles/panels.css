@@ -1,0 +1,108 @@
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid var(--ink);
+  background: var(--paper);
+}
+
+.panel-link {
+  display: block;
+  text-decoration: none;
+}
+
+.panel-link:hover,
+.panel-link:focus-visible {
+  outline: 5px solid var(--red);
+  outline-offset: 0;
+}
+
+.panel-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-pc .panel-art {
+  object-position: 66% 50%;
+}
+
+.tone {
+  background: radial-gradient(var(--ink) 1.3px, transparent 1.5px) 0 0 / 8px 8px var(--paper);
+}
+
+.caption,
+.caption-block {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.caption {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+}
+
+.caption-right {
+  right: 10px;
+  left: auto;
+}
+
+.caption-block {
+  max-width: 34em;
+  padding: 16px 20px;
+}
+
+.panel-title,
+.cover-name {
+  -webkit-text-stroke: 10px var(--paper);
+  paint-order: stroke fill;
+}
+
+.panel-title {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  font: 400 34px/1 var(--display);
+}
+
+.panel-note {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 2px 6px;
+  background: var(--paper);
+}
+
+.bubble {
+  position: absolute;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  padding: 20px 30px;
+  background: var(--paper);
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 58%;
+  width: 20px;
+  height: 26px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper);
+  transform: skewX(34deg) rotate(8deg);
+}
+
+@media (max-width: 900px) {
+  .panel-title {
+    left: 12px;
+    font-size: clamp(17px, 5.2vw, 30px);
+  }
+}

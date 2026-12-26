@@ -1,30 +1,33 @@
-import { Cursor } from "./components/Cursor";
-import { Masthead } from "./components/Masthead";
-import { Hero } from "./components/Hero";
-import { CurrentlyBuilding } from "./components/CurrentlyBuilding";
-import { SelectedWork } from "./components/SelectedWork";
-import { About } from "./components/About";
-import { TheStack } from "./components/TheStack";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
-import { useInvertEasterEgg } from "./hooks/useInvertEasterEgg";
+import type { ComponentType } from "react";
+import { Header } from "./components/Header";
+import { Pager } from "./components/Pager";
+import { PAGES, type PageId } from "./data/portfolio";
+import { usePage } from "./hooks/usePage";
+import { Cover } from "./pages/Cover";
+import { Bida } from "./pages/Bida";
+import { PcBuilds } from "./pages/PcBuilds";
+import { Typesetting } from "./pages/Typesetting";
+import { Projects } from "./pages/Projects";
+import { About } from "./pages/About";
+
+const VIEWS: Partial<Record<PageId, ComponentType>> = {
+  cover: Cover,
+  bida: Bida,
+  "pc-builds": PcBuilds,
+  typesetting: Typesetting,
+  projects: Projects,
+  about: About,
+};
 
 export default function App() {
-  useInvertEasterEgg();
+  const { id, index } = usePage();
+  const View = VIEWS[id];
 
   return (
-    <>
-      <Cursor />
-      <Masthead />
-      <main className="wrap">
-        <Hero />
-        <CurrentlyBuilding />
-        <SelectedWork />
-        <About />
-        <TheStack />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <div className="page">
+      <Header />
+      {View ? <View /> : <h1 tabIndex={-1}>{PAGES[index].title}</h1>}
+      <Pager index={index} />
+    </div>
   );
 }

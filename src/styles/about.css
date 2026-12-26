@@ -1,0 +1,44 @@
+.about-me {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 78%;
+  transform: translateX(-50%);
+}
+
+.contact {
+  display: grid;
+  gap: 14px;
+  align-content: center;
+  padding: 30px 36px;
+  background: var(--red);
+}
+
+.contact h2 {
+  font-size: 28px;
+}
+
+.contact-email {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    padding: 22px 18px;
+  }
+}

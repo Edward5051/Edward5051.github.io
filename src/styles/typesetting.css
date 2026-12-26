@@ -1,0 +1,55 @@
+.letter-me {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 66%;
+  transform: translateX(-50%);
+}
+
+.letter-bubble {
+  z-index: 1;
+  top: 20px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(86%, 330px);
+  min-height: 110px;
+  font-size: 20px;
+  transform: translateX(-50%);
+}
+
+.letter-field {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 4px solid var(--ink);
+  padding: 12px 14px;
+  background: var(--paper);
+}
+
+.letter-field span {
+  flex: none;
+}
+
+.letter-field input {
+  flex: 1;
+  min-height: 44px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 0 12px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+
+@media (max-width: 900px) {
+  .letter {
+    min-height: 560px;
+  }
+}

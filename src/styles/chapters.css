@@ -1,0 +1,117 @@
+.chapter {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: var(--gap);
+}
+
+.chapter-big-art {
+  grid-template-columns: 1.6fr 1fr 1fr;
+}
+
+.chapter-art {
+  grid-row: span 2;
+  min-height: 600px;
+}
+
+.chapter-art:not(.art-pc) .panel-art {
+  object-position: bottom;
+}
+
+.chapter-title {
+  grid-column: span 2;
+  padding: 36px;
+}
+
+.chapter-title h1 {
+  margin-bottom: 20px;
+  font-size: clamp(38px, 6vw, 84px);
+  letter-spacing: -0.02em;
+}
+
+.chapter-title p {
+  max-width: 30em;
+  font-size: 22px;
+}
+
+.chapter-title p + p {
+  margin-top: 14px;
+}
+
+.chapter-text {
+  display: grid;
+  align-content: center;
+  min-height: 250px;
+  padding: 26px;
+}
+
+.chapter-text h2 {
+  margin-bottom: 14px;
+  font-size: 24px;
+}
+
+.chapter-wide {
+  grid-column: 1 / -1;
+}
+
+.chapter-art + .chapter-title + .chapter-wide {
+  grid-column: span 2;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack li {
+  border: 3px solid var(--ink);
+  padding: 3px 10px;
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  padding: 26px;
+  background: var(--red);
+  font: 400 34px/1 var(--display);
+  text-align: center;
+}
+
+.action:hover,
+.action:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .chapter,
+  .chapter-big-art {
+    flex: none;
+    grid-template-rows: none;
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-art {
+    grid-row: auto;
+    min-height: 400px;
+  }
+
+  .chapter-title,
+  .chapter-wide,
+  .chapter-art + .chapter-title + .chapter-wide {
+    grid-column: auto;
+  }
+
+  .chapter-title {
+    padding: 22px 18px;
+  }
+
+  .chapter-title p {
+    font-size: 19px;
+  }
+
+  .chapter-text {
+    min-height: 200px;
+    padding: 18px;
+  }
+}

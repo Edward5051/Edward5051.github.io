@@ -1,188 +1,101 @@
-// =============================================================
-// PORTFOLIO DATA
-// Edit content here; components consume these values.
-// =============================================================
+// All the words on the site live here. Edit this file to change copy.
 
 export const PROFILE = {
   name: "Emmanuel Danladi",
-  role: "React Frontend Developer",
-  location: "Abuja, Nigeria",
-  timeZone: "Africa/Lagos", // WAT, UTC+1
-  status: "Building BIDA",
+  role: "Front end engineer in Abuja, Nigeria",
+  bubble: ["I used to letter other people's stories.", "Now I build the page they're read on."],
   email: "edante12345678@gmail.com",
-  phone: "+234 805 818 5936",
-  phoneTel: "+2348058185936", // for tel: links
-  linkedin: "https://www.linkedin.com/in/emmanuel-danladi-72471b29a/",
-  linkedinHandle: "/in/emmanuel-danladi",
-  github: "https://github.com/Edward5051",
-  githubHandle: "@Edward5051",
-  X: "https://x.com/HiredSpender",
-  Xhandle: "@HiredSpender",
-  bidaUrl: "https://bida.finance",
-  startedCodingYear: 2020,
+  links: [
+    { label: "GitHub", url: "https://github.com/Edward5051" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/emmanuel-danladi-72471b29a/" },
+    { label: "X", url: "https://x.com/HiredSpender" },
+  ],
 } as const;
 
-export type WorkItem = {
-  num: string;
-  name: string;
-  italic: string;
-  tech: string;
-  year: string;
-  url: string;
-};
+// The order here is the reading order. The id is also the address: /#/bida
+export const PAGES = [
+  { id: "cover", title: "Cover" },
+  { id: "bida", title: "BIDA" },
+  { id: "typesetting", title: "Typesetting" },
+  { id: "pc-builds", title: "PC builds" },
+  { id: "projects", title: "Side stories" },
+  { id: "about", title: "About" },
+] as const;
 
-export const WORK: WorkItem[] = [
+export type PageId = (typeof PAGES)[number]["id"];
+
+export const BIDA = {
+  url: "https://onboard.bid.win",
+  intro:
+    "A Web3 platform for real-world assets: homes, cars and luxury items, with ownership recorded on-chain.",
+  part: "I'm the founding front end engineer at Thor Network Inc. I've been building the interface since December 2025.",
+  stack: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Radix UI",
+    "TanStack Query",
+    "React Router",
+  ],
+} as const;
+
+export const TYPESETTING = {
+  intro:
+    "Before code, I typeset manga and manhwa for Ace Scans and Frenzied Frogs, in Photoshop and Illustrator.",
+  lesson: "Lettering taught me to care where the eye goes next. I build interfaces the same way.",
+  sample: "Type something. I'll letter it.",
+} as const;
+
+export const PC_BUILDS = {
+  intro: "I build PCs, work out why they won't boot, and tune them until they run the way they should.",
+  lesson: "It's the same habit I bring to front end work: find the slow part, then fix that part.",
+} as const;
+
+export const PROJECTS = [
   {
-    num: "01",
-    name: "BIDA",
-    italic: "Webapp",
-    tech: "React, TS, Tailwind, shadcn/ui, TanStack Query",
-    year: "2025 →",
-    url: "https://bida.finance",
+    name: "Rubric",
+    art: "rubric",
+    year: "2026",
+    text: "A job board for paid AI training work, with a tracker for every application. Built with React, TypeScript and Supabase.",
+    url: "https://github.com/Edward5051/rolescout",
   },
   {
-    num: "02",
-    name: "Project",
-    italic: "Defense",
-    tech: "React, Redux, Supabase",
+    name: "Kessler",
+    art: "kessler",
+    year: "2026",
+    text: "A launch site for a made-up co-op shooter. Your scroll flies the camera through a derelict space station. Built with GSAP and Lenis.",
+    url: "https://github.com/Edward5051/kessler-launch-site",
+  },
+  {
+    name: "Project Defense",
+    art: "defense",
     year: "2024",
+    text: "A full app with React and Redux in front, and Supabase handling the data.",
     url: "https://github.com/Edward5051/project-defense",
   },
   {
-    num: "03",
-    name: "Ethers",
-    italic: "Example",
-    tech: "React, ethers.js, blockchain interaction",
+    name: "Ethers Example",
+    art: "ethers",
     year: "2024",
+    text: "A small React site for learning how a front end talks to a blockchain with ethers.js.",
     url: "https://github.com/Edward5051/ethers-example",
   },
   {
-    num: "04",
-    name: "Jumia Food",
-    italic: "Clone",
-    tech: "React, Tailwind CSS, responsive UI",
+    name: "Jumia Food Clone",
+    art: "jumiaFood",
     year: "2023",
+    text: "The Jumia Food landing page rebuilt in React and Tailwind to match the original.",
     url: "https://github.com/Edward5051/jumia-food-Jdlab",
   },
-  {
-    num: "05",
-    name: "",
-    italic: "Voized",
-    tech: "JavaScript, HTML, CSS — desktop voice chat",
-    year: "2020",
-    url: "https://github.com/Edward5051/Voized",
-  },
-  {
-    num: "06",
-    name: "Manga & Manhwa",
-    italic: "Typesetting",
-    tech: "Photoshop, Illustrator — Ace Scans / Frenzied Frogs",
-    year: "2021",
-    url: "https://github.com/Edward5051",
-  },
-];
-
-export const BIDA_STACK = [
-  "React 18",
-  "TypeScript",
-  "Vite",
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Radix UI",
-  "TanStack Query",
-  "React Router",
-  "Web3 Wallet",
 ] as const;
 
-export type DisciplineItem = { name: string; italic: string; num: string };
-
-export const DISCIPLINES: DisciplineItem[] = [
-  { name: "Frontend", italic: "Development", num: "01" },
-  { name: "Graphics", italic: "Design", num: "02" },
-  { name: "", italic: "Typesetting", num: "03" },
-  { name: "Hardware", italic: "& PC Builds", num: "04" },
-];
-
-export type StackItem = { text: string; italic?: boolean };
-export type StackCell = { cat: string; items: StackItem[] };
-
-export const STACK_GRID: StackCell[] = [
-  {
-    cat: "Core",
-    items: [
-      { text: "React 18" },
-      { text: "TypeScript" },
-      { text: "JavaScript" },
-      { text: "(ES6+)", italic: true },
-    ],
-  },
-  {
-    cat: "UI & Styling",
-    items: [
-      { text: "Tailwind CSS" },
-      { text: "shadcn/ui" },
-      { text: "Radix" },
-      { text: "primitives", italic: true },
-    ],
-  },
-  {
-    cat: "State & Routing",
-    items: [
-      { text: "TanStack Query" },
-      { text: "Redux" },
-      { text: "React" },
-      { text: "Router", italic: true },
-    ],
-  },
-  {
-    cat: "Build & Tools",
-    items: [
-      { text: "Vite" },
-      { text: "Git & GitHub" },
-      { text: "Figma" },
-    ],
-  },
-  {
-    cat: "Backend",
-    items: [
-      { text: "Supabase" },
-      { text: "REST APIs" },
-      { text: "ethers.js" },
-    ],
-  },
-  {
-    cat: "Design",
-    items: [
-      { text: "Photoshop" },
-      { text: "Illustrator" },
-      { text: "Typesetting" },
-    ],
-  },
-  {
-    cat: "Hardware",
-    items: [
-      { text: "PC Building" },
-      { text: "Diagnostics" },
-      { text: "Optimization", italic: true },
-    ],
-  },
-  {
-    cat: "Soft",
-    items: [
-      { text: "Problem solving" },
-      { text: "Communication" },
-      { text: "Taste", italic: true },
-    ],
-  },
-];
-
-export const MARQUEE_ITEMS = [
-  "React",
-  "TypeScript",
-  "Tailwind",
-  "shadcn/ui",
-  "Web3",
-  "Vite",
-  "Figma",
-  "Photoshop",
-] as const;
+export const ABOUT = {
+  paragraphs: [
+    "I came to front end through the side door: graphic design and typesetting first, then hardware, then code.",
+    "I care about the small things. The kerning on a button, the ease on a hover, the moment a page loads and feels alive.",
+    "I studied Computer Science at the Federal University of Technology, Minna.",
+  ],
+  open: "I'm open to full-time and contract work.",
+} as const;
