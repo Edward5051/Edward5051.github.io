@@ -25,7 +25,7 @@ export const PAGES = [
 export type PageId = (typeof PAGES)[number]["id"];
 
 export const BIDA = {
-  url: "https://onboard.bid.win",
+  url: "https://onboard.bida.win",
   intro:
     "A Web3 platform for real-world assets: homes, cars and luxury items, with ownership recorded on-chain.",
   part: "I'm the founding front end engineer at Thor Network Inc. I've been building the interface since December 2025.",
